@@ -1,0 +1,92 @@
+{
+  "info": {
+    "title": "API - Sistema de Atendimento de Emergência",
+    "version": "1.0.0",
+    "description": "Exemplos de requisições para testar a API"
+  },
+  "baseUrl": "http://localhost:8080/api",
+
+  "exemplos": {
+    "criar_chamado": {
+      "metodo": "POST",
+      "rota": "/chamados/criar",
+      "corpo": {
+        "id": 1001,
+        "bairro": "Centro",
+        "descricao": "Incendio em residencia",
+        "nivelUrgencia": 5
+      },
+      "exemplo_curl": "curl -X POST http://localhost:8080/api/chamados/criar -H \"Content-Type: application/json\" -d '{\"id\": 1001, \"bairro\": \"Centro\", \"descricao\": \"Incendio\", \"nivelUrgencia\": 5}'"
+    },
+
+    "listar_abertos": {
+      "metodo": "GET",
+      "rota": "/chamados/abertos",
+      "descricao": "Retorna todos os chamados ainda não atendidos",
+      "exemplo_curl": "curl http://localhost:8080/api/chamados/abertos"
+    },
+
+    "listar_ativos": {
+      "metodo": "GET",
+      "rota": "/chamados/ativos",
+      "descricao": "Retorna chamados em atendimento",
+      "exemplo_curl": "curl http://localhost:8080/api/chamados/ativos"
+    },
+
+    "historico": {
+      "metodo": "GET",
+      "rota": "/chamados/historico",
+      "descricao": "Retorna histórico completo de chamados",
+      "exemplo_curl": "curl http://localhost:8080/api/chamados/historico"
+    },
+
+    "por_nivel": {
+      "metodo": "GET",
+      "rota": "/chamados/por-nivel/{nivel}",
+      "parametro": "nivel: 1-5",
+      "exemplo_curl": "curl http://localhost:8080/api/chamados/por-nivel/5"
+    },
+
+    "realizar_atendimento": {
+      "metodo": "POST",
+      "rota": "/chamados/realizar-atendimento",
+      "descricao": "Inicia atendimento do próximo chamado prioritário",
+      "exemplo_curl": "curl -X POST http://localhost:8080/api/chamados/realizar-atendimento"
+    },
+
+    "concluir_atendimento": {
+      "metodo": "POST",
+      "rota": "/chamados/concluir/{indice}",
+      "parametro": "indice: posição do atendimento",
+      "exemplo_curl": "curl -X POST http://localhost:8080/api/chamados/concluir/0"
+    },
+
+    "estatisticas": {
+      "metodo": "GET",
+      "rota": "/chamados/estatisticas",
+      "descricao": "Retorna contagem por nível de urgência",
+      "resposta_exemplo": {
+        "nivel1": 5,
+        "nivel2": 3,
+        "nivel3": 2,
+        "nivel4": 4,
+        "nivel5": 1
+      },
+      "exemplo_curl": "curl http://localhost:8080/api/chamados/estatisticas"
+    },
+
+    "ranking_bairros": {
+      "metodo": "GET",
+      "rota": "/chamados/ranking-bairros",
+      "descricao": "Ranking de bairros por número de chamados",
+      "exemplo_curl": "curl http://localhost:8080/api/chamados/ranking-bairros"
+    },
+
+    "simular": {
+      "metodo": "POST",
+      "rota": "/chamados/simular",
+      "descricao": "Insere 10 chamados de simulação",
+      "exemplo_curl": "curl -X POST http://localhost:8080/api/chamados/simular"
+    }
+  }
+}

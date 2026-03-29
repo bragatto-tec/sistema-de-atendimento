@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Atendimento de Emergência Urbana</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🚨 CENTRAL DE ATENDIMENTO</h1>
+                <p>Sistema de Emergência Urbana</p>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+            <button class="nav-btn" data-section="criar-chamado">Criar Chamado</button>
+            <button class="nav-btn" data-section="atendimento">Gerenciar Atendimento</button>
+            <button class="nav-btn" data-section="historico">Histórico</button>
+            <button class="nav-btn" data-section="relatorios">Relatórios</button>
+            <button class="nav-btn" data-section="simulacao">Simulação</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="section-header">
+                    <h2>Dashboard</h2>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="card stats-card">
+                        <h3>Chamados Abertos</h3>
+                        <div class="stat-value" id="total-abertos">0</div>
+                        <button class="btn-small" onclick="atualizarChamadosAbertos()">Atualizar</button>
+                    </div>
+                    <div class="card stats-card">
+                        <h3>Em Atendimento</h3>
+                        <div class="stat-value" id="total-ativos">0</div>
+                        <button class="btn-small" onclick="atualizarAtendimentosAtivos()">Atualizar</button>
+                    </div>
+                    <div class="card stats-card">
+                        <h3>Total no Histórico</h3>
+                        <div class="stat-value" id="total-historico">0</div>
+                        <button class="btn-small" onclick="atualizarHistorico()">Atualizar</button>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Próximos Chamados</h3>
+                    <div id="proximos-chamados" class="list-container">
+                        <p class="empty-message">Não há chamados. Clique em "Atualizar"</p>
+                    </div>
+                    <button class="btn" onclick="atualizarChamadosAbertos()" style="margin-top: 10px;">Atualizar
+                        Chamados Abertos</button>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Em Atendimento Agora</h3>
+                    <div id="em-atendimento" class="list-container">
+                        <p class="empty-message">Nenhum atendimento em andamento</p>
+                    </div>
+                    <button class="btn" onclick="atualizarAtendimentosAtivos()" style="margin-top: 10px;">Atualizar
+                        Atendimentos</button>
+                </div>
+            </section>
+
+            <!-- Criar Chamado Section -->
+            <section id="criar-chamado" class="section">
+                <div class="section-header">
+                    <h2>Criar Novo Chamado</h2>
+                </div>
+                <div class="card">
+                    <form id="form-chamado" onsubmit="criarChamado(event)">
+                        <div class="form-group">
+                            <label for="id">ID do Chamado:</label>
+                            <input type="number" id="id" name="id" required min="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bairro">Bairro:</label>
+                            <input type="text" id="bairro" name="bairro" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descricao">Descrição:</label>
+                            <textarea id="descricao" name="descricao" required rows="4"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nivelUrgencia">Nível de Urgência (1-5):</label>
+                            <div class="urgency-selector">
+                                <input type="radio" id="nivel1" name="nivelUrgencia" value="1">
+                                <label for="nivel1" class="urgency-label nivel-1">1 - Baixo</label>
+
+                                <input type="radio" id="nivel2" name="nivelUrgencia" value="2">
+                                <label for="nivel2" class="urgency-label nivel-2">2 - Médio</label>
+
+                                <input type="radio" id="nivel3" name="nivelUrgencia" value="3">
+                                <label for="nivel3" class="urgency-label nivel-3">3 - Alto</label>
+
+                                <input type="radio" id="nivel4" name="nivelUrgencia" value="4">
+                                <label for="nivel4" class="urgency-label nivel-4">4 - Emergência</label>
+
+                                <input type="radio" id="nivel5" name="nivelUrgencia" value="5">
+                                <label for="nivel5" class="urgency-label nivel-5">5 - Crítico</label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Cadastrar Chamado</button>
+                    </form>
+                    <div id="resultado-chamado" class="resultado-message"></div>
+                </div>
+            </section>
+
+            <!-- Gerenciar Atendimento Section -->
+            <section id="atendimento" class="section">
+                <div class="section-header">
+                    <h2>Gerenciar Atendimento</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Iniciar Próximo Atendimento</h3>
+                    <button class="btn btn-success" onclick="realizarAtendimento()">Realizar Atendimento</button>
+                    <div id="resultado-atendimento" class="resultado-message"></div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Atendimentos em Andamento</h3>
+                    <div id="atendimentos-lista" class="list-container">
+                        <p class="empty-message">Nenhum atendimento em andamento</p>
+                    </div>
+                    <button class="btn" onclick="carregarAtendimentosParaConcluir()"
+                        style="margin-top: 10px;">Atualizar</button>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Concluir Atendimento</h3>
+                    <div class="form-group">
+                        <label for="indice-concluir">Selecione o atendimento a concluir:</label>
+                        <select id="indice-concluir">
+                            <option value="">-- Selecione um atendimento --</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-danger" onclick="concluirSelecionado()">Concluir Atendimento</button>
+                    <div id="resultado-conclusao" class="resultado-message"></div>
+                </div>
+            </section>
+
+            <!-- Histórico Section -->
+            <section id="historico" class="section">
+                <div class="section-header">
+                    <h2>Histórico de Chamados</h2>
+                </div>
+                <div class="card">
+                    <div class="search-bar">
+                        <input type="text" id="busca-historico" placeholder="Buscar por ID, bairro...">
+                        <button class="btn-small" onclick="filtrarHistorico()">Buscar</button>
+                        <button class="btn-small" onclick="carregarHistoricoCompleto()">Limpar Filtro</button>
+                    </div>
+                    <div id="historico-lista" class="table-container">
+                        <p class="empty-message">Nenhum chamado no histórico</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Relatórios Section -->
+            <section id="relatorios" class="section">
+                <div class="section-header">
+                    <h2>Relatórios e Análises</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Estatísticas por Nível de Urgência</h3>
+                    <div id="estatisticas" class="stats-grid">
+                        <div class="stat-box">
+                            <span class="nivel-1-text">Nível 1</span>
+                            <div class="stat-valor" id="stat-nivel1">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <span class="nivel-2-text">Nível 2</span>
+                            <div class="stat-valor" id="stat-nivel2">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <span class="nivel-3-text">Nível 3</span>
+                            <div class="stat-valor" id="stat-nivel3">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <span class="nivel-4-text">Nível 4</span>
+                            <div class="stat-valor" id="stat-nivel4">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <span class="nivel-5-text">Nível 5</span>
+                            <div class="stat-valor" id="stat-nivel5">0</div>
+                        </div>
+                    </div>
+                    <button class="btn" onclick="carregarEstatisticas()" style="margin-top: 15px;">Atualizar
+                        Estatísticas</button>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Ranking de Bairros</h3>
+                    <div id="ranking-bairros" class="ranking-container">
+                        <p class="empty-message">Nenhum dado de ranking</p>
+                    </div>
+                    <button class="btn" onclick="carregarRankingBairros()" style="margin-top: 15px;">Atualizar
+                        Ranking</button>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Buscar por Nível de Urgência</h3>
+                    <div class="form-group">
+                        <label for="filtro-nivel">Selecione o nível:</label>
+                        <select id="filtro-nivel">
+                            <option value="">-- Selecione um nível --</option>
+                            <option value="1">1 - Baixo</option>
+                            <option value="2">2 - Médio</option>
+                            <option value="3">3 - Alto</option>
+                            <option value="4">4 - Emergência</option>
+                            <option value="5">5 - Crítico</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="buscarPorNivel()">Buscar Chamados</button>
+                    <div id="resultado-busca-nivel" class="table-container" style="margin-top: 15px;">
+                        <p class="empty-message">Selecione um nível e clique em buscar</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Simulação Section -->
+            <section id="simulacao" class="section">
+                <div class="section-header">
+                    <h2>Simulação de Dados</h2>
+                </div>
+                <div class="card">
+                    <p>Clique no botão abaixo para inserir 10 chamados de simulação com dados pré-definidos.</p>
+                    <button class="btn btn-success" onclick="executarSimulacao()">Executar Simulação</button>
+                    <div id="resultado-simulacao" class="resultado-message"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Sistema de Atendimento de Emergência Urbana. Versão 1.0</p>
+        </footer>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

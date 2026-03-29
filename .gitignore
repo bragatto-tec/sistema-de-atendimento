@@ -1,0 +1,29 @@
+# Ignorar arquivos e diretórios do Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+.flattened-pom.xml
+.m2/
+
+# Ignorar IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+*.class
+*.jar
+*.log
+
+# Ignorar node_modules se houver
+node_modules/
+
+# Ignorar arquivos de configuração local
+*.local
+.env
+.env.local
